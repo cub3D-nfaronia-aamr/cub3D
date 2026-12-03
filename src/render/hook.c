@@ -1,4 +1,4 @@
-#include "../include/cub3d.h"
+#include "../../include/cub3d.h"
 
 static int	can_move_to(t_data *data, double x, double y)
 {

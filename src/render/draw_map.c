@@ -1,4 +1,4 @@
-#include "../include/cub3d.h"
+#include "../../include/cub3d.h"
 
 #define MAP_TILE_SIZE 10
 #define PLAYER_SIZE 6

@@ -113,6 +113,16 @@ typedef struct s_config
 	t_color	ceiling;
 }	t_config;
 
+typedef struct s_texture
+{
+	void	*img;
+	char	*addr;
+	int		width;
+	int		height;
+	int		bpp;
+	int		stride;
+}	t_texture;
+
 typedef struct s_mlx
 {
 	void	*mlx;
@@ -123,6 +133,7 @@ typedef struct s_mlx
 	int		bits_per_pixel;
 	int		size_line;
 	int		endian;
+	t_texture	textures[4];
 }	t_mlx;
 
 typedef struct s_keys
@@ -142,6 +153,14 @@ typedef struct s_data
 	t_mlx		mlx;
 	t_keys		keys;
 }	t_data;
+
+//init.c
+int		init_win(t_mlx *mlx, t_config *config);
+
+//render/texture.c
+int		load_textures(t_mlx *mlx, t_config *config);
+void	free_textures(t_mlx *mlx);
+int		texture_color(t_data *data, t_ray *ray, double v, int fallback);
 
 //hook.c
 int		key_hook(int keycode, void *param);
@@ -202,6 +221,9 @@ int		validate_walls(t_map *map);
 
 //draw_map.c
 void	draw_map(t_data *data);
+
+//floor_ceiling.c
+int		floor_ceiling_color(t_config *config, int y);
 
 //raycast.c
 void	render_3d(t_data *data);

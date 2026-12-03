@@ -1,4 +1,4 @@
-#include "../include/cub3d.h"
+#include "../../include/cub3d.h"
 
 /*
 ** Raycasting: one ray per screen column.
@@ -89,7 +89,7 @@ static void	run_dda(t_data *data, t_ray *r)
 /*
 ** side 0 = the ray crossed a vertical grid line (moving east or west).
 ** side 1 = it crossed a horizontal grid line (moving north or south).
-** Above and below the wall is black (ceiling and floor).
+** Above and below the wall use the configured ceiling and floor colors.
 */
 static void	draw_column(t_data *data, t_ray *r, int col)
 {
@@ -114,9 +114,11 @@ static void	draw_column(t_data *data, t_ray *r, int col)
 	while (++y < HEIGHT)
 	{
 		if (y >= start && y < end)
-			my_mlx_pixel_put(&data->mlx, col, y, color);
+			my_mlx_pixel_put(&data->mlx, col, y,
+				texture_color(data, r, (double)(y - start) / height, color));
 		else
-			my_mlx_pixel_put(&data->mlx, col, y, 0x000000);
+			my_mlx_pixel_put(&data->mlx, col, y,
+				floor_ceiling_color(&data->config, y));
 	}
 }
 

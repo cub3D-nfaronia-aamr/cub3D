@@ -6,23 +6,6 @@ int		test_expose_hook(void *param);
 
 int		close_hook(void *param);
 
-
-int	init_win(t_mlx *mlx)
-{
-	mlx->mlx = mlx_init();
-	if (mlx->mlx == NULL)
-		return (1);
-	mlx->win = mlx_new_window(mlx->mlx, WIDTH, HEIGHT, "cub3d");
-	if (mlx->win == NULL)
-		return (1);
-	mlx->img = mlx_new_image(mlx->mlx, WIDTH, HEIGHT);
-	if (mlx->img == NULL)
-		return (1);
-	mlx->addr = mlx_get_data_addr(mlx->img, &mlx->bits_per_pixel,
-			&mlx->size_line, &mlx->endian);
-	return (0);
-}
-
 int	main(void)
 {
 	t_data	test;
@@ -68,7 +51,7 @@ int	main(void)
 	test.map.player.yd = 1;
 	test.map.player.angle = PI / 2;
 
-	if (init_win(&test.mlx))
+	if (init_win(&test.mlx, NULL))
 		return (1);
 	draw_map(&test);
 	mlx_expose_hook(test.mlx.win, test_expose_hook, &test);

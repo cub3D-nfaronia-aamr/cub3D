@@ -14,14 +14,19 @@ GNL_SRC = $(GNL_DIR)/get_next_line.c \
 
 # Sources
 SRC =	src/main.c\
-		src/utils.c\
-		src/error_clean_utils.c\
-		src/hook.c\
+		src/render/utils.c\
+		src/render/error_clean_utils.c\
+		src/render/hook.c\
+		src/render/init.c\
+		src/render/texture.c\
+		src/render/floor_ceiling.c\
+		src/render/draw_map.c\
+		src/render/raycast.c\
 		src/parse/config.c\
 		src/parse/map.c\
 		src/parse/open_file.c\
 		src/parse/parser_file.c\
-		src/parse/parse_utils.c\
+		src/parse/parser_utils.c\
 		src/parse/pcolor_utils1.c\
 		src/parse/pcolor_utils2.c\
 		src/parse/pcolor.c\
@@ -29,7 +34,6 @@ SRC =	src/main.c\
 		src/parse/texture_utils.c\
 		src/parse/texture.c\
 		src/parse/validate_walls.c\
-
 		$(GNL_SRC)
 
 # Objects
@@ -37,10 +41,13 @@ OBJS = $(SRC:.c=.o)
 
 # Test sources and objects
 TEST_SRC = src/test.c \
-		   src/draw_map.c \
-		   src/raycast.c \
-		   src/hook.c \
-		   src/utils.c
+		   src/render/init.c \
+		   src/render/texture.c \
+		   src/render/floor_ceiling.c \
+		   src/render/draw_map.c \
+		   src/render/raycast.c \
+		   src/render/hook.c \
+		   src/render/utils.c
 TEST_OBJS = $(TEST_SRC:.c=.o)
 TEST_NAME = cub3d_test
 
@@ -68,7 +75,7 @@ test: $(TEST_OBJS) $(LIBFT) $(MLX)
 	$(CC) $(CFLAGS) $(TEST_OBJS) $(LIBFT) $(MLX_FLAGS) -o $(TEST_NAME)
 
 # Compile .c to .o
-%.o: %.c
+%.o: %.c include/cub3d.h
 	$(CC) $(CFLAGS) $(INC) -c $< -o $@
 
 # Libft compilation

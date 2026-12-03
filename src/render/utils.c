@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../include/cub3d.h"
+#include "../../include/cub3d.h"
 
 void	error(char *str)
 {
@@ -22,6 +22,7 @@ void	clean_exit(t_mlx *game)
 {
 	if (game == NULL)
 		exit(EXIT_SUCCESS);
+	free_textures(game);
 	if (game->img && game->mlx)
 	{
 		mlx_destroy_image(game->mlx, game->img);

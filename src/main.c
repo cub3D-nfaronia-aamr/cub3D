@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cub3d.h"
+#include "../include/cub3d.h"
 
 int	main(int argc, char **argv)
 {
@@ -24,12 +24,17 @@ int	main(int argc, char **argv)
 	ft_bzero(&data, sizeof(t_data));
 	if (!open_file(&data.map, &data.config, &data.map.player, argv[1]))
 		return (1);
-	initialize(&data);
-	mlx_expose_hook(data.mlx.win, expose_hook, &data);
-	mlx_hook(data.mlx.win, 2, 1L << 0, key_press, &data);
-	mlx_hook(data.mlx.win, 3, 1L << 1, key_release, &data);
-	mlx_loop_hook(data.mlx.mlx, game_loop, &data);
-	mlx_hook(data.mlx.win, 17, 0, close_window, &data);
+	if (init_win(&data.mlx, &data.config))
+	{
+		error_msg("Failed to initialize graphics");
+		free_map(&data.map);
+		free_config(&data.config);
+		return (1);
+	}
+	draw_map(&data);
+	mlx_expose_hook(data.mlx.win, expose_hook, &data.mlx);
+	mlx_hook(data.mlx.win, 2, 1L << 0, key_hook, &data);
+	mlx_hook(data.mlx.win, 17, 0, close_window, &data.mlx);
 	mlx_loop(data.mlx.mlx);
 	return (0);
 }
