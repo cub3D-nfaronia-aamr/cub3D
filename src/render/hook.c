@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   hook.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: aamr <aamr@student.42amman.com>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/16 21:35:08 by aamr              #+#    #+#             */
+/*   Updated: 2026/12/16 21:35:08 by aamr             ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../../include/cub3d.h"
 
 static int	can_move_to(t_data *data, double x, double y)
@@ -39,7 +51,6 @@ int	move_key(int keycode, void *param)
 		clean_exit(&data->mlx);
 	x = data->map.player.x;
 	y = data->map.player.y;
-
 	if (keycode == 65361)
 		x -= 0.5;
 	else if (keycode == 65363)
@@ -87,7 +98,6 @@ int	key_hook(int keycode, void *param)
 
 int	test_expose_hook(void *param)
 {
-	
 	draw_map((t_data *)param);
 	return (0);
 }
