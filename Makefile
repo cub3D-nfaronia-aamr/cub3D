@@ -46,6 +46,7 @@ LIBFT = $(LIBFT_DIR)/libft.a
 
 # MiniLibX (Linux)
 MLX_DIR = minilibx-linux
+MLX_URL = https://github.com/42Paris/minilibx-linux.git
 MLX = $(MLX_DIR)/libmlx.a
 MLX_FLAGS = -L$(MLX_DIR) -lmlx -lXext -lX11 -lm
 
@@ -60,29 +61,32 @@ $(NAME): $(OBJS)
 	$(CC) $(CFLAGS) $(OBJS) $(LIBFT) $(MLX_FLAGS) -o $(NAME)
 
 # Compile .c to .o
-%.o: %.c include/cub3d.h
+%.o: %.c include/cub3d.h | $(MLX_DIR)
 	$(CC) $(CFLAGS) $(INC) -c $< -o $@
 
 # Libft compilation
 $(LIBFT):
 	$(MAKE) -C $(LIBFT_DIR)
 
+# MLX download (only if the folder is missing)
+$(MLX_DIR):
+	git clone --depth 1 $(MLX_URL) $(MLX_DIR)
+
 # MLX compilation
-$(MLX):
-	chmod +x $(MLX_DIR)/configure
+$(MLX): | $(MLX_DIR)
 	$(MAKE) -C $(MLX_DIR)
 
 # Clean object files
 clean:
 	rm -f $(OBJS)
 	$(MAKE) -C $(LIBFT_DIR) clean
-	$(MAKE) -C $(MLX_DIR) clean
+	if [ -d $(MLX_DIR) ]; then $(MAKE) -C $(MLX_DIR) clean; fi
 
-# Full clean
+# Full clean (also removes the downloaded MiniLibX)
 fclean: clean
 	rm -f $(NAME)
 	$(MAKE) -C $(LIBFT_DIR) fclean
-	$(MAKE) -C $(MLX_DIR) clean
+	rm -rf $(MLX_DIR)
 
 # Recompile
 re: fclean all
