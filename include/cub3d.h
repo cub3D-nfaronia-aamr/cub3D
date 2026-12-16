@@ -47,11 +47,6 @@
 # define KEY_D 100
 # define MOVE_STEP 0.2
 # define FOV_PLANE 0.66
-
-# define COL_NORTH 0xFF0000
-# define COL_SOUTH 0x0000FF
-# define COL_EAST 0x00FF00
-# define COL_WEST 0xFFFF00
 # define ROT_STEP 0.17453292519943295
 
 typedef struct s_player
@@ -125,14 +120,13 @@ typedef struct s_texture
 
 typedef struct s_mlx
 {
-	void	*mlx;
-	void	*win;
-	void	*img;
-
-	char	*addr;
-	int		bits_per_pixel;
-	int		size_line;
-	int		endian;
+	void		*mlx;
+	void		*win;
+	void		*img;
+	char		*addr;
+	int			bits_per_pixel;
+	int			size_line;
+	int			endian;
 	t_texture	textures[4];
 }	t_mlx;
 
@@ -166,9 +160,11 @@ int		texture_color(t_data *data, t_ray *ray, double v, int fallback);
 int		key_hook(int keycode, void *param);
 int		expose_hook(void *param);
 
+//move.c
+void	move_player(t_data *data, int keycode);
+
 //utils.c
-void	error(char *str);
-void	clean_exit(t_mlx *game);
+void	clean_exit(t_data *data);
 int		close_window(void *param);
 void	my_mlx_pixel_put(t_mlx *image, int x, int y, int color);
 
@@ -217,7 +213,6 @@ int		correct_path(char *path);
 
 //validate_walls.c
 int		validate_walls(t_map *map);
-
 
 //draw_map.c
 void	draw_map(t_data *data);

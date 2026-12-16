@@ -108,17 +108,8 @@ static void	draw_column(t_data *data, t_ray *r, int col)
 	int	height;
 	int	start;
 	int	end;
-	int	color;
 	int	y;
 
-	if (r->side == 0 && r->dir_x > 0)
-		color = COL_EAST;
-	else if (r->side == 0)
-		color = COL_WEST;
-	else if (r->dir_y > 0)
-		color = COL_SOUTH;
-	else
-		color = COL_NORTH;
 	height = (int)(HEIGHT / r->perp);
 	start = HEIGHT / 2 - height / 2;
 	end = HEIGHT / 2 + height / 2;
@@ -127,7 +118,7 @@ static void	draw_column(t_data *data, t_ray *r, int col)
 	{
 		if (y >= start && y < end)
 			my_mlx_pixel_put(&data->mlx, col, y,
-				texture_color(data, r, (double)(y - start) / height, color));
+				texture_color(data, r, (double)(y - start) / height, 0));
 		else
 			my_mlx_pixel_put(&data->mlx, col, y,
 				floor_ceiling_color(&data->config, y));

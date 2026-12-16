@@ -34,7 +34,7 @@ int	main(int argc, char **argv)
 	draw_map(&data);
 	mlx_expose_hook(data.mlx.win, expose_hook, &data.mlx);
 	mlx_hook(data.mlx.win, 2, 1L << 0, key_hook, &data);
-	mlx_hook(data.mlx.win, 17, 0, close_window, &data.mlx);
+	mlx_hook(data.mlx.win, 17, 0, close_window, &data);
 	mlx_loop(data.mlx.mlx);
 	return (0);
 }

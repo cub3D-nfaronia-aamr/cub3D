@@ -21,6 +21,19 @@ static int	clean_file(t_map *map, t_config *config, int fd)
 	return (0);
 }
 
+static int	check_extension(char *path)
+{
+	int	len;
+
+	len = ft_strlen(path);
+	if (len <= 4 || ft_strncmp(path + len - 4, ".cub", 4) != 0)
+	{
+		error_msg("Map file must have a .cub extension");
+		return (0);
+	}
+	return (1);
+}
+
 static int	count_lines(t_map *map, char *argv)
 {
 	int	fd;
@@ -60,6 +73,8 @@ int	open_file(t_map *map, t_config *config, t_player *player, char *argv)
 {
 	int	num_line;
 
+	if (!check_extension(argv))
+		return (0);
 	init_config(config);
 	init_map(map);
 	num_line = count_lines(map, argv);

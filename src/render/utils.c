@@ -12,16 +12,13 @@
 
 #include "../../include/cub3d.h"
 
-void	error(char *str)
+void	clean_exit(t_data *data)
 {
-	printf("Error : %s\n", str);
-	exit(EXIT_FAILURE);
-}
+	t_mlx	*game;
 
-void	clean_exit(t_mlx *game)
-{
-	if (game == NULL)
-		exit(EXIT_SUCCESS);
+	game = &data->mlx;
+	free_map(&data->map);
+	free_config(&data->config);
 	free_textures(game);
 	if (game->img && game->mlx)
 	{
@@ -44,10 +41,7 @@ void	clean_exit(t_mlx *game)
 
 int	close_window(void *param)
 {
-	t_mlx	*game;
-
-	game = (t_mlx *)param;
-	clean_exit(game);
+	clean_exit((t_data *)param);
 	return (0);
 }
 
