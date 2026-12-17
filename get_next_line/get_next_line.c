@@ -12,22 +12,12 @@
 
 #include "get_next_line.h"
 
-static char	*stc;
+static char	*g_stc;
 
 void	clear_gnl(void)
 {
-	free(stc);
-	stc = NULL;
-}
-
-size_t	ft_strlen(const char *s)
-{
-	size_t	i;
-
-	i = 0;
-	while (s[i])
-		i++;
-	return (i);
+	free(g_stc);
+	g_stc = NULL;
 }
 
 static char	*read_file(int fd, char *buffer, char *stc)
@@ -98,14 +88,14 @@ char	*get_next_line(int fd)
 	buffer = malloc(BUFFER_SIZE + 1);
 	if (!buffer)
 		return (NULL);
-	stc = read_file (fd, buffer, stc);
-	if (!stc || *stc == '\0')
+	g_stc = read_file(fd, buffer, g_stc);
+	if (!g_stc || *g_stc == '\0')
 	{
-		free (stc);
-		stc = NULL;
+		free(g_stc);
+		g_stc = NULL;
 		return (NULL);
 	}
-	line = line_pick(stc);
-	stc = line_shift(stc);
+	line = line_pick(g_stc);
+	g_stc = line_shift(g_stc);
 	return (line);
 }
