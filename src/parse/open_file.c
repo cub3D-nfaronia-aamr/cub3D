@@ -9,7 +9,6 @@
 /*   Updated: 2026/11/21 12:02:09 by nfaronia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #include "cub3d.h"
 
 static int	clean_file(t_map *map, t_config *config, int fd)

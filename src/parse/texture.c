@@ -9,7 +9,6 @@
 /*   Updated: 2026/11/21 12:04:12 by nfaronia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #include "cub3d.h"
 
 static int	check_path(char *line, int start, int end)

@@ -9,7 +9,6 @@
 /*   Updated: 2025/08/26 10:49:32 by nnasered         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #include "libft.h"
 
 char	*ft_strmapi(char const *s, char (*f)(unsigned int, char))

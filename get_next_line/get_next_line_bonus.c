@@ -9,7 +9,6 @@
 /*   Updated: 2025/10/13 11:56:33 by nfaronia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #include "get_next_line_bonus.h"
 
 size_t	ft_strlen(const char *s)

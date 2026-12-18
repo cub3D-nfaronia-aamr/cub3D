@@ -9,7 +9,6 @@
 /*   Updated: 2025/08/26 11:05:33 by nnasered         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #include "libft.h"
 
 void	ft_lstadd_front(t_list **lst, t_list *new)

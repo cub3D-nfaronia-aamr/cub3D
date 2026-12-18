@@ -15,7 +15,6 @@ GNL_SRC = $(GNL_DIR)/get_next_line.c \
 # Sources
 SRC =	src/main.c\
 		src/render/utils.c\
-		src/render/error_clean_utils.c\
 		src/render/hook.c\
 		src/render/move.c\
 		src/render/init.c\

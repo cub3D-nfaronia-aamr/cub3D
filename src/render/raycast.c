@@ -3,23 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   raycast.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aamr <aamr@student.42amman.com>            +#+  +:+       +#+        */
+/*   By: aamr <aamr@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 21:36:00 by aamr              #+#    #+#             */
-/*   Updated: 2026/12/16 21:36:03 by aamr             ###   ########.fr       */
+/*   Updated: 2026/12/18 16:52:22 by aamr             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/cub3d.h"
 
-/*
-** Raycasting: one ray per screen column.
-** Coordinates are in tiles, with y pointing down.
-** The camera plane is perpendicular to the direction (xd, yd) and points to
-** the player's right. Its length (FOV_PLANE) sets the field of view.
-*/
-
-/* First grid line the ray crosses, and which way it steps on the grid. */
 static void	init_step(t_player *p, t_ray *r)
 {
 	if (r->dir_x < 0)
@@ -44,7 +36,6 @@ static void	init_step(t_player *p, t_ray *r)
 	}
 }
 
-/* camera_x goes from -1 (left edge of screen) to +1 (right edge). */
 static void	init_ray(t_data *data, t_ray *r, int col)
 {
 	t_player	*p;
@@ -65,10 +56,6 @@ static void	init_ray(t_data *data, t_ray *r, int col)
 	init_step(p, r);
 }
 
-/*
-** DDA: jump from one grid line to the next (whichever is closer)
-** until the cell we enter is a wall. Stops if the ray leaves the map.
-*/
 static void	run_dda(t_data *data, t_ray *r)
 {
 	char	*row;
@@ -98,11 +85,6 @@ static void	run_dda(t_data *data, t_ray *r)
 	}
 }
 
-/*
-** side 0 = the ray crossed a vertical grid line (moving east or west).
-** side 1 = it crossed a horizontal grid line (moving north or south).
-** Above and below the wall use the configured ceiling and floor colors.
-*/
 static void	draw_column(t_data *data, t_ray *r, int col)
 {
 	int	height;
@@ -125,10 +107,6 @@ static void	draw_column(t_data *data, t_ray *r, int col)
 	}
 }
 
-/*
-** perp is the distance measured perpendicular to the camera plane, not the
-** straight-line distance. Using it is what avoids the fisheye effect.
-*/
 void	render_3d(t_data *data)
 {
 	t_ray	r;

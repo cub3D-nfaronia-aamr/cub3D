@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aamr <aamr@student.42amman.com>            +#+  +:+       +#+        */
+/*   By: aamr <aamr@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/04 14:32:55 by nfaronia          #+#    #+#             */
-/*   Updated: 2026/12/16 21:35:42 by aamr             ###   ########.fr       */
+/*   Updated: 2026/12/18 16:28:45 by aamr             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,4 +55,11 @@ void	my_mlx_pixel_put(t_mlx *image, int x, int y, int color)
 				+ x * (image->bits_per_pixel / 8));
 		*(unsigned int *)pixel = color;
 	}
+}
+
+void	error_msg(char *msg)
+{
+	ft_putstr_fd("Error\n", 2);
+	ft_putstr_fd(msg, 2);
+	ft_putstr_fd("\n", 2);
 }

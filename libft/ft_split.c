@@ -9,7 +9,6 @@
 /*   Updated: 2025/08/26 10:36:01 by nnasered         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #include "libft.h"
 
 static size_t	count_words(char const *s, char c)

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   move.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aamr <aamr@student.42amman.com>            +#+  +:+       +#+        */
+/*   By: aamr <aamr@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 21:35:08 by aamr              #+#    #+#             */
-/*   Updated: 2026/12/16 21:35:08 by aamr             ###   ########.fr       */
+/*   Updated: 2026/12/18 16:48:09 by aamr             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,6 @@ static int	is_floor(t_data *data, double x, double y)
 	return (data->map.map_data[map_y][map_x] == '0');
 }
 
-/* The player is a small square of size 2 * RADIUS: all 4 corners must fit. */
 static int	can_move_to(t_data *data, double x, double y)
 {
 	return (is_floor(data, x - RADIUS, y - RADIUS)
@@ -37,7 +36,6 @@ static int	can_move_to(t_data *data, double x, double y)
 		&& is_floor(data, x + RADIUS, y + RADIUS));
 }
 
-/* x and y are tested separately so the player slides along walls. */
 static void	try_move(t_data *data, double dx, double dy)
 {
 	t_player	*p;
@@ -49,11 +47,6 @@ static void	try_move(t_data *data, double dx, double dy)
 		p->y += dy;
 }
 
-/*
-** angle is in radians, screen space (y points down):
-** 0 = right (E), PI/2 = down (S), PI = left (W), 3PI/2 = up (N).
-** Negative delta turns left (counter-clockwise on screen).
-*/
 static void	rotate_player(t_player *player, double delta)
 {
 	player->angle = fmod(player->angle + delta, 2 * PI);
@@ -63,7 +56,6 @@ static void	rotate_player(t_player *player, double delta)
 	player->yd = sin(player->angle);
 }
 
-/* W/S: forward/back. A/D: strafe left/right. Arrows: look left/right. */
 void	move_player(t_data *data, int keycode)
 {
 	t_player	*p;

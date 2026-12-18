@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   texture.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aamr <aamr@student.42amman.com>            +#+  +:+       +#+        */
+/*   By: aamr <aamr@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 21:36:14 by aamr              #+#    #+#             */
-/*   Updated: 2026/12/16 21:36:14 by aamr             ###   ########.fr       */
+/*   Updated: 2026/12/18 16:42:36 by aamr             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,6 @@ static int	load_texture(void *mlx, t_texture *tex, char *path)
 	return (tex->addr != NULL && tex->bpp == 32);
 }
 
-/* Texture order: north, south, west, east wall faces. */
 int	load_textures(t_mlx *mlx, t_config *config)
 {
 	if (!load_texture(mlx->mlx, &mlx->textures[0], config->no)
@@ -65,7 +64,6 @@ static t_texture	*wall_texture(t_mlx *mlx, t_ray *ray)
 	return (&mlx->textures[1]);
 }
 
-/* v is the vertical position in the full, unclipped wall column (0 to 1). */
 int	texture_color(t_data *data, t_ray *ray, double v, int fallback)
 {
 	t_texture	*tex;

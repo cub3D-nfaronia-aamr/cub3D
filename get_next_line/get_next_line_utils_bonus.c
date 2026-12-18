@@ -9,7 +9,6 @@
 /*   Updated: 2025/09/17 15:22:45 by nfaronia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #include "get_next_line_bonus.h"
 
 char	*ft_strdup(const char *s)

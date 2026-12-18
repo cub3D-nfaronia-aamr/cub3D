@@ -8,7 +8,7 @@ cub3D is a small first-person 3D maze renderer written in C with the MiniLibX
 graphics library, inspired by early raycasting games.
 
 The program reads a scene description file (`.cub`) that defines the four wall
-textures, the floor and ceiling colours and a 2D map. It then draws a 3D view
+textures, the floor and ceiling colours and a map. It then draws a 3D view
 of the maze from the player's point of view:
 
 - one ray is cast per screen column with the **DDA** algorithm until it hits a wall;
@@ -80,7 +80,7 @@ character, open map, zero or several players, wrong extension...) prints
 
 ## 🧮 How the raycasting works
 
-The world is the 2D grid from the `.cub` file. Each cell is 1 unit wide.
+The world is represented by the grid from the `.cub` file. Each cell is 1 unit wide.
 `x` grows to the right and `y` grows **down** (screen convention), so north is
 `y - 1`. The 3D look comes from one simple idea: **for every column of the
 window, cast one ray into the grid, find the first wall it hits, and draw that
@@ -369,7 +369,6 @@ instead of stopping.
 - Textured walls depending on the side hit
 - Floor and ceiling colours
 - Movement with wall collision (the player slides along walls)
-- Minimap with the player and its view direction
 - Clean exit with all memory freed
 
 ---
@@ -390,8 +389,8 @@ AI assistance was used for the following tasks:
 - **Parsing (`src/parse/`):** listing edge cases of the `.cub` format to test
   (bad colours, open maps, duplicate elements, wrong extension).
 - **Review before submission:** checking the code against the subject and the
-  Norm. This found the wrong key bindings, missing frees on exit, a minimap
-  out-of-bounds read and norm errors, which were then fixed
+  Norm. This found the wrong key bindings, missing frees on exit and norm errors,
+  which were then fixed
   (`src/render/move.c`, `hook.c`, `utils.c`, `raycast.c`, `open_file.c`).
 - **Build:** downloading MiniLibX from the Makefile.
 - **README:** structuring this file and writing the raycasting explanation and

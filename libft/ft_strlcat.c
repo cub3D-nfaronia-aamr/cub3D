@@ -9,7 +9,6 @@
 /*   Updated: 2025/08/27 10:07:12 by nnasered         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #include "libft.h"
 
 size_t	ft_strlcat(char *dst, const char *src, size_t size)

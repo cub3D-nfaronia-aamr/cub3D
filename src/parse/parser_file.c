@@ -9,7 +9,6 @@
 /*   Updated: 2026/11/21 12:35:32 by nfaronia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #include "cub3d.h"
 
 static int	check_line(char *line, int *in_map, int *end_map, int *num_line)

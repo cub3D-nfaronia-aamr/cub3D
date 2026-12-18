@@ -9,7 +9,6 @@
 /*   Updated: 2025/08/26 10:50:18 by nnasered         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #include "libft.h"
 
 void	ft_striteri(char *s, void (*f)(unsigned int, char *))

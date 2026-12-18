@@ -9,7 +9,6 @@
 /*   Updated: 2025/08/26 11:17:10 by nnasered         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #include "libft.h"
 
 void	ft_lstdelone(t_list *lst, void (*del)(void *))

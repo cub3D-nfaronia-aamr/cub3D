@@ -9,7 +9,6 @@
 /*   Updated: 2025/08/17 12:49:15 by nnasered         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #include "libft.h"
 
 char	*ft_strnstr(const char *big, const char *little, size_t len)

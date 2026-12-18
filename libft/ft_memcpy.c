@@ -9,7 +9,6 @@
 /*   Updated: 2025/08/26 14:03:50 by nnasered         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #include "libft.h"
 
 void	*ft_memcpy(void *dest, const void *src, size_t n)

@@ -9,7 +9,6 @@
 /*   Updated: 2025/08/26 11:18:23 by nnasered         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #include "libft.h"
 
 void	ft_lstclear(t_list **lst, void (*del)(void *))

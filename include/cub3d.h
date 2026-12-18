@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aamr <aamr@student.42amman.com>            +#+  +:+       +#+        */
+/*   By: aamr <aamr@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/04 14:18:24 by nfaronia          #+#    #+#             */
-/*   Updated: 2026/11/21 15:03:39 by nfaronia         ###   ########.fr       */
+/*   Updated: 2026/12/18 16:29:29 by aamr             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -167,8 +167,6 @@ void	move_player(t_data *data, int keycode);
 void	clean_exit(t_data *data);
 int		close_window(void *param);
 void	my_mlx_pixel_put(t_mlx *image, int x, int y, int color);
-
-//error_clean_utils.c
 void	error_msg(char *msg);
 
 //parse

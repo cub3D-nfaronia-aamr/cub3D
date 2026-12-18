@@ -9,7 +9,6 @@
 /*   Updated: 2025/08/28 09:21:30 by nnasered         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #include "libft.h"
 
 int	ft_strncmp(const char *s1, const char *s2, size_t n)
